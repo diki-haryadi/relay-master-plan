@@ -1,0 +1,1059 @@
+components:
+  schemas:
+    AuditEvent:
+      additionalProperties: false
+      properties:
+        action:
+          type: string
+        actor:
+          type: string
+        at:
+          format: int64
+          type: integer
+        id:
+          type: string
+        ip:
+          type: string
+        result:
+          type: string
+        role:
+          type: string
+        sev:
+          type: string
+        target:
+          type: string
+        trace:
+          type: string
+      required:
+        - id
+        - action
+        - target
+        - result
+        - sev
+        - actor
+        - role
+        - at
+        - trace
+        - ip
+      type: object
+    ConfigEntry:
+      additionalProperties: false
+      properties:
+        at:
+          type: string
+        by:
+          type: string
+        editable:
+          type: boolean
+        env:
+          type: string
+        key:
+          type: string
+        locked:
+          type: boolean
+        ns:
+          type: string
+        type:
+          type: string
+        val:
+          type: string
+      required:
+        - ns
+        - key
+        - val
+        - type
+        - env
+        - editable
+        - by
+        - at
+      type: object
+    CreateTenantInputBody:
+      additionalProperties: false
+      properties:
+        created:
+          type: string
+        domains:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        id:
+          type: string
+        name:
+          description: Tenant display name
+          type: string
+        plan:
+          examples:
+            - Growth
+          type: string
+        region:
+          type: string
+        status:
+          type: string
+        users:
+          format: int64
+          type: integer
+      required:
+        - name
+      type: object
+    ErrorDetail:
+      additionalProperties: false
+      properties:
+        location:
+          description: Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id'
+          type: string
+        message:
+          description: Error message text
+          type: string
+        value:
+          description: The value at the given location
+      type: object
+    ErrorModel:
+      additionalProperties: false
+      properties:
+        detail:
+          description: A human-readable explanation specific to this occurrence of the problem.
+          examples:
+            - Property foo is required but is missing.
+          type: string
+        errors:
+          description: Optional list of individual error details
+          items:
+            $ref: "#/components/schemas/ErrorDetail"
+          type:
+            - array
+            - "null"
+        instance:
+          description: A URI reference that identifies the specific occurrence of the problem.
+          examples:
+            - https://example.com/error-log/abc123
+          format: uri
+          type: string
+        status:
+          description: HTTP status code
+          examples:
+            - 400
+          format: int64
+          type: integer
+        title:
+          description: A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
+          examples:
+            - Bad Request
+          type: string
+        type:
+          default: about:blank
+          description: A URI reference to human-readable documentation for the error.
+          examples:
+            - https://example.com/errors/example
+          format: uri
+          type: string
+      type: object
+    LoginInputBody:
+      additionalProperties: false
+      properties:
+        role:
+          description: Demo role to assume
+          examples:
+            - platform-admin
+          type: string
+      type: object
+    Me:
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+        name:
+          type: string
+        permissions:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        role:
+          type: string
+        roleName:
+          type: string
+        sub:
+          type: string
+      required:
+        - sub
+        - name
+        - email
+        - role
+        - roleName
+        - permissions
+      type: object
+    PermGroup:
+      additionalProperties: false
+      properties:
+        group:
+          type: string
+        items:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+      required:
+        - group
+        - items
+      type: object
+    Pos:
+      additionalProperties: false
+      properties:
+        x:
+          format: double
+          type: number
+        "y":
+          format: double
+          type: number
+      required:
+        - x
+        - "y"
+      type: object
+    RegisterServiceInputBody:
+      additionalProperties: false
+      properties:
+        id:
+          description: Service id
+          examples:
+            - reporting
+          type: string
+        inst:
+          format: int64
+          type: integer
+        kind:
+          description: platform|domain|pjp
+          examples:
+            - domain
+          type: string
+        name:
+          description: Display name
+          type: string
+        region:
+          type: string
+        team:
+          type: string
+        url:
+          description: Admin URL
+          type: string
+      required:
+        - id
+        - name
+        - url
+        - kind
+      type: object
+    Role:
+      additionalProperties: false
+      properties:
+        color:
+          type: string
+        desc:
+          type: string
+        grants:
+          additionalProperties:
+            format: int64
+            type: integer
+          type: object
+        id:
+          type: string
+        members:
+          format: int64
+          type: integer
+        name:
+          type: string
+      required:
+        - id
+        - name
+        - members
+        - color
+        - desc
+        - grants
+      type: object
+    Service:
+      additionalProperties: false
+      properties:
+        domain:
+          type: string
+        id:
+          type: string
+        inst:
+          format: int64
+          type: integer
+        kind:
+          type: string
+        name:
+          type: string
+        region:
+          type: string
+        ro:
+          type: boolean
+        team:
+          type: string
+        tier:
+          format: int64
+          type: integer
+        url:
+          type: string
+        ver:
+          type: string
+      required:
+        - id
+        - name
+        - domain
+        - kind
+        - url
+        - tier
+        - inst
+        - region
+        - ver
+        - team
+      type: object
+    SnapEdge:
+      additionalProperties: false
+      properties:
+        err:
+          format: double
+          type: number
+        from:
+          type: string
+        p99:
+          format: int64
+          type: integer
+        rps:
+          format: int64
+          type: integer
+        status:
+          type: string
+        to:
+          type: string
+      required:
+        - from
+        - to
+        - rps
+        - err
+        - p99
+        - status
+      type: object
+    SnapNode:
+      additionalProperties: false
+      properties:
+        cpu:
+          format: int64
+          type: integer
+        domain:
+          type: string
+        err:
+          format: double
+          type: number
+        id:
+          type: string
+        inst:
+          format: int64
+          type: integer
+        kind:
+          type: string
+        mem:
+          format: int64
+          type: integer
+        name:
+          type: string
+        p99:
+          format: int64
+          type: integer
+        pos:
+          $ref: "#/components/schemas/Pos"
+        region:
+          type: string
+        ro:
+          type: boolean
+        rps:
+          format: int64
+          type: integer
+        status:
+          type: string
+        team:
+          type: string
+        tier:
+          format: int64
+          type: integer
+        url:
+          type: string
+        ver:
+          type: string
+      required:
+        - status
+        - pos
+        - rps
+        - err
+        - p99
+        - cpu
+        - mem
+        - id
+        - name
+        - domain
+        - kind
+        - url
+        - tier
+        - inst
+        - region
+        - ver
+        - team
+      type: object
+    Snapshot:
+      additionalProperties: false
+      properties:
+        at:
+          format: int64
+          type: integer
+        edges:
+          items:
+            $ref: "#/components/schemas/SnapEdge"
+          type:
+            - array
+            - "null"
+        intervalSec:
+          format: int64
+          type: integer
+        nodes:
+          items:
+            $ref: "#/components/schemas/SnapNode"
+          type:
+            - array
+            - "null"
+      required:
+        - nodes
+        - edges
+        - at
+        - intervalSec
+      type: object
+    Tenant:
+      additionalProperties: false
+      properties:
+        created:
+          type: string
+        domains:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        id:
+          type: string
+        name:
+          type: string
+        plan:
+          type: string
+        region:
+          type: string
+        status:
+          type: string
+        users:
+          format: int64
+          type: integer
+      required:
+        - id
+        - name
+        - plan
+        - status
+        - users
+        - domains
+        - region
+        - created
+      type: object
+    UpdateConfigInputBody:
+      additionalProperties: false
+      properties:
+        val:
+          description: New value
+          type: string
+      required:
+        - val
+      type: object
+info:
+  title: Master Plane BFF
+  version: 1.0.0
+openapi: 3.1.0
+paths:
+  /api/audit:
+    get:
+      operationId: listAudit
+      parameters:
+        - description: Max events to return
+          explode: false
+          in: query
+          name: limit
+          schema:
+            default: 100
+            description: Max events to return
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/AuditEvent"
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List audit events (newest first)
+      tags:
+        - Audit
+  /api/auth/login:
+    post:
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInputBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+          description: OK
+          headers:
+            Domain:
+              schema:
+                type: string
+            Expires:
+              schema:
+                type: string
+            HttpOnly:
+              schema:
+                type: boolean
+            MaxAge:
+              schema:
+                format: int64
+                type: integer
+            Name:
+              schema:
+                type: string
+            Partitioned:
+              schema:
+                type: boolean
+            Path:
+              schema:
+                type: string
+            Quoted:
+              schema:
+                type: boolean
+            Raw:
+              schema:
+                type: string
+            RawExpires:
+              schema:
+                type: string
+            SameSite:
+              schema:
+                format: int64
+                type: integer
+            Secure:
+              schema:
+                type: boolean
+            Set-Cookie:
+              schema:
+                type: string
+            Unparsed:
+              schema:
+                type: string
+            Value:
+              schema:
+                type: string
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Log in the demo user and issue a session cookie
+      tags:
+        - Auth
+  /api/auth/logout:
+    post:
+      operationId: logout
+      responses:
+        "204":
+          description: No Content
+          headers:
+            Domain:
+              schema:
+                type: string
+            Expires:
+              schema:
+                type: string
+            HttpOnly:
+              schema:
+                type: boolean
+            MaxAge:
+              schema:
+                format: int64
+                type: integer
+            Name:
+              schema:
+                type: string
+            Partitioned:
+              schema:
+                type: boolean
+            Path:
+              schema:
+                type: string
+            Quoted:
+              schema:
+                type: boolean
+            Raw:
+              schema:
+                type: string
+            RawExpires:
+              schema:
+                type: string
+            SameSite:
+              schema:
+                format: int64
+                type: integer
+            Secure:
+              schema:
+                type: boolean
+            Set-Cookie:
+              schema:
+                type: string
+            Unparsed:
+              schema:
+                type: string
+            Value:
+              schema:
+                type: string
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Clear the session cookie
+      tags:
+        - Auth
+  /api/config:
+    get:
+      operationId: listConfig
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ConfigEntry"
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List configuration entries
+      tags:
+        - Config
+  /api/config/{ns}/{key}:
+    put:
+      operationId: updateConfig
+      parameters:
+        - description: Config namespace
+          in: path
+          name: ns
+          required: true
+          schema:
+            description: Config namespace
+            type: string
+        - description: Config key
+          in: path
+          name: key
+          required: true
+          schema:
+            description: Config key
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateConfigInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfigEntry"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Update a configuration value
+      tags:
+        - Config
+  /api/graph:
+    get:
+      operationId: getGraph
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Snapshot"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Live service topology snapshot with RED metrics
+      tags:
+        - Graph
+  /api/identity/clients:
+    get:
+      operationId: listClients
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: {}
+                  type: object
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List OAuth2/OIDC clients
+      tags:
+        - Identity
+  /api/identity/orgs:
+    get:
+      operationId: listOrgs
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: {}
+                  type: object
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List organizations
+      tags:
+        - Identity
+  /api/identity/sessions:
+    get:
+      operationId: listSessions
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: {}
+                  type: object
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List active IdP sessions
+      tags:
+        - Identity
+  /api/identity/users:
+    get:
+      operationId: listUsers
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: {}
+                  type: object
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List directory users
+      tags:
+        - Identity
+  /api/me:
+    get:
+      operationId: getMe
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Return the current session principal
+      tags:
+        - Auth
+  /api/observability/logs:
+    get:
+      operationId: listLogs
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: {}
+                  type: object
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Tail recent platform logs
+      tags:
+        - Observability
+  /api/observability/traces:
+    get:
+      operationId: listTraces
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  additionalProperties: {}
+                  type: object
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List recent distributed traces
+      tags:
+        - Observability
+  /api/rbac/perms:
+    get:
+      operationId: listPerms
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/PermGroup"
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List the permission catalog
+      tags:
+        - RBAC
+  /api/rbac/roles:
+    get:
+      operationId: listRoles
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Role"
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List roles and their grants
+      tags:
+        - RBAC
+  /api/services:
+    get:
+      operationId: listServices
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Service"
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List the service registry
+      tags:
+        - Services
+    post:
+      operationId: registerService
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterServiceInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Register a new service in the registry
+      tags:
+        - Services
+  /api/tenants:
+    get:
+      operationId: listTenants
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Tenant"
+                type:
+                  - array
+                  - "null"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List tenants
+      tags:
+        - Tenants
+    post:
+      operationId: createTenant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTenantInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Create a tenant
+      tags:
+        - Tenants
+  /api/tenants/{id}/suspend:
+    post:
+      operationId: suspendTenant
+      parameters:
+        - description: Tenant id
+          in: path
+          name: id
+          required: true
+          schema:
+            description: Tenant id
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Suspend a tenant
+      tags:
+        - Tenants

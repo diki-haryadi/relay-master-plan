@@ -1,0 +1,33 @@
+# =============================================================================
+# Prometheus scrape configuration — Master Plane
+# =============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: relay-master-plane
+
+rule_files: []
+
+scrape_configs:
+  # ---------------------------------------------------------------------------
+  # BFF — Go application metrics (Prometheus client_golang)
+  # /metrics is exposed by the bff service on port 8080.
+  # ---------------------------------------------------------------------------
+  - job_name: bff
+    static_configs:
+      - targets:
+          - "bff:8080"
+        labels:
+          service: bff
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # ---------------------------------------------------------------------------
+  # Prometheus self-metrics
+  # ---------------------------------------------------------------------------
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - "localhost:9090"

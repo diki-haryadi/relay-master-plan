@@ -1,0 +1,46 @@
+# =============================================================================
+# Garage v1 — single-node configuration for local development
+#
+# Mount this file read-only into the garage container:
+#   ./garage.toml:/etc/garage.toml:ro
+#
+# After first start, initialise the cluster layout with:
+#   docker exec -it relay-master-plane-garage-1 \
+#     garage layout assign -z dc1 -c 1G <node-id>
+#   docker exec -it relay-master-plane-garage-1 \
+#     garage layout apply --version 1
+# =============================================================================
+
+metadata_dir = "/var/lib/garage/meta"
+data_dir     = "/var/lib/garage/data"
+
+# Single-node: no redundancy needed
+replication_factor = 1
+
+# Compression for stored objects
+compression_level = 1
+
+# RPC (cluster internal) — change secret before any multi-node expansion
+rpc_bind_addr = "0.0.0.0:3901"
+rpc_public_addr = "garage:3901"
+# Generate with: openssl rand -hex 32
+rpc_secret = "CHANGE_ME_REPLACE_WITH_64_HEX_CHARS_openssl_rand_hex_32_OUTPUT"
+
+# ---- S3 API (compatible with AWS SDK) ----------------------------------------
+[s3_api]
+api_bind_addr = "0.0.0.0:3900"
+s3_region     = "garage"
+# root domain for virtual-hosted-style bucket access (optional for local dev)
+# root_domain = ".s3.example.com"
+
+# ---- S3 Web endpoint (static website hosting) --------------------------------
+[s3_web]
+bind_addr = "0.0.0.0:3902"
+root_domain = ".web.garage.localhost"
+index     = "index.html"
+
+# ---- Admin API ---------------------------------------------------------------
+[admin]
+api_bind_addr = "0.0.0.0:3903"
+# Uncomment to require a bearer token for admin calls:
+# admin_token = "CHANGE_ME"

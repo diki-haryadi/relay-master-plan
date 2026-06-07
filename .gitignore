@@ -1,0 +1,22 @@
+# node
+node_modules
+dist
+dist-ssr
+.vite
+.turbo
+coverage
+*.local
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# go
+apps/bff/bin/
+apps/bff/server
+*.test
+
+# misc
+.DS_Store
+*.log

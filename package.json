@@ -1,0 +1,26 @@
+{
+  "name": "relay-master-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Master Plane — control plane monorepo (web + Go/Huma BFF + infra) on the Relay tech stack.",
+  "packageManager": "pnpm@9.15.4",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "biome format --write .",
+    "gen:api": "pnpm --filter @relay/api-client gen",
+    "bff:dev": "cd apps/bff && go run ./cmd/server",
+    "bff:openapi": "cd apps/bff && go run ./cmd/openapi > openapi.yaml && echo wrote apps/bff/openapi.yaml",
+    "up": "docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d",
+    "down": "docker compose -f deploy/docker-compose.yml --env-file deploy/.env down"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  }
+}

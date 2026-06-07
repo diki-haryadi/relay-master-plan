@@ -1,0 +1,93 @@
+name: relay-master-plane
+
+# =============================================================================
+# Observability overlay — Prometheus + Grafana + Loki
+#
+# This file is an ADDITIVE overlay for docker-compose.yml.
+# All services below run only when the "obs" profile is requested:
+#
+#   docker compose \
+#     -f deploy/docker-compose.yml \
+#     -f deploy/docker-compose.obs.yml \
+#     --env-file deploy/.env \
+#     --profile obs \
+#     up -d
+#
+# The base stack (postgres, redis, garage, bff, web) starts normally;
+# prometheus, grafana, and loki are added on top.
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # Prometheus — scrapes bff /metrics
+  # ---------------------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:latest
+    restart: unless-stopped
+    profiles:
+      - obs
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.enable-lifecycle"
+    ports:
+      - "9090:9090"
+    networks:
+      - internal
+
+  # ---------------------------------------------------------------------------
+  # Grafana — dashboards (Prometheus + Loki datasources)
+  # Default login: admin / admin  (change on first login)
+  # ---------------------------------------------------------------------------
+  grafana:
+    image: grafana/grafana:latest
+    restart: unless-stopped
+    profiles:
+      - obs
+    depends_on:
+      - prometheus
+      - loki
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - internal
+
+  # ---------------------------------------------------------------------------
+  # Loki — log aggregation (bff writes to stdout; promtail or Alloy ships logs)
+  # Minimal config; extend with a promtail sidecar as needed.
+  # ---------------------------------------------------------------------------
+  loki:
+    image: grafana/loki:latest
+    restart: unless-stopped
+    profiles:
+      - obs
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    ports:
+      - "3100:3100"
+    networks:
+      - internal
+
+# =============================================================================
+# Volumes (obs-only)
+# =============================================================================
+volumes:
+  prometheus-data:
+  grafana-data:
+
+# =============================================================================
+# Networks (must declare the same network so overlay can join base services)
+# =============================================================================
+networks:
+  internal:
+    driver: bridge
